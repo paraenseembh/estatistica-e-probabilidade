@@ -1,0 +1,333 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}
+
+\geometry{margin=2.5cm}
+
+\newenvironment{resposta}{%
+    \begin{mdframed}[linecolor=black!25, backgroundcolor=white,
+                     innertopmargin=8pt, innerbottommargin=36pt,
+                     skipabove=4pt]
+    \textit{Resposta:}\\[4pt]
+}{%
+    \end{mdframed}
+}
+
+\title{\textbf{Lista 01 — Estatística Descritiva e\\Introdução à Probabilidade}}
+\author{Lucas Rafael Pessoa do Nascimento}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+    \textit{Resolva todas as questões, apresentando os cálculos de forma organizada.}
+\end{center}
+
+\bigskip
+
+% ==========================================================
+\section*{Parte I — Diagrama Ramo-e-Folha}
+% ==========================================================
+
+\subsection*{Questão 1}
+
+As notas de 20 alunos em uma prova de estatística foram:
+
+\begin{center}
+72, 85, 61, 93, 78, 64, 88, 75, 90, 82,\\
+67, 55, 79, 84, 91, 70, 63, 87, 76, 58
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Construa o diagrama ramo-e-folha para esses dados.
+    \item Identifique o menor e o maior valor.
+    \item Qual é o ramo com maior concentração de dados?
+    \item Os dados parecem ter distribuição simétrica? Justifique observando o diagrama.
+\end{enumerate}
+
+\begin{resposta}
+\vspace{6cm}
+\end{resposta}
+
+% ----------------------------------------------------------
+\subsection*{Questão 2}
+
+Dois times de futebol tiveram as seguintes idades (em anos) de seus jogadores:
+
+\medskip
+\textbf{Time A:} 18, 21, 24, 27, 23, 29, 31, 25, 22, 30, 28, 19\\
+\textbf{Time B:} 20, 33, 26, 24, 35, 28, 22, 31, 27, 25, 30, 23
+
+\begin{enumerate}[label=(\alph*)]
+    \item Construa um diagrama ramo-e-folha \textbf{duplo} (back-to-back) comparando os dois times.
+    \item Qual time tem jogadores em média mais velhos? Justifique pelo diagrama, sem calcular.
+    \item Qual time apresenta maior variabilidade nas idades?
+\end{enumerate}
+
+\begin{resposta}
+\vspace{7cm}
+\end{resposta}
+
+% ----------------------------------------------------------
+\subsection*{Questão 3}
+
+O diagrama ramo-e-folha abaixo representa o tempo (em minutos) que clientes aguardaram em uma fila de banco:
+
+\begin{center}
+\begin{tabular}{r|l}
+\textbf{Ramo} & \textbf{Folhas} \\
+\hline
+0 & 3\ 5\ 7\ 8\ 9 \\
+1 & 0\ 2\ 2\ 4\ 6\ 8 \\
+2 & 1\ 3\ 5\ 7 \\
+3 & 0\ 2\ 6 \\
+4 & 1\ 8 \\
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Quantos clientes foram observados no total?
+    \item Qual foi o tempo mínimo e máximo de espera?
+    \item Quantos clientes esperaram mais de 20 minutos?
+    \item Calcule a mediana do tempo de espera.
+\end{enumerate}
+
+\begin{resposta}
+\vspace{5cm}
+\end{resposta}
+
+\newpage
+% ==========================================================
+\section*{Parte II — Boxplot e Intervalo Interquartílico}
+% ==========================================================
+
+\subsection*{Questão 4}
+
+Considere o conjunto de dados abaixo, representando o salário mensal (em R\$ mil) de 15 funcionários de uma empresa:
+
+\begin{center}
+3{,}2\quad 4{,}1\quad 2{,}8\quad 5{,}6\quad 3{,}9\quad 7{,}2\quad 4{,}4\quad 3{,}5\quad
+6{,}1\quad 2{,}5\quad 4{,}8\quad 5{,}0\quad 3{,}7\quad 8{,}3\quad 4{,}2
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Ordene os dados e calcule $Q_1$, $Q_2$ (mediana) e $Q_3$.
+    \item Calcule o Intervalo Interquartílico: $\text{IIQ} = Q_3 - Q_1$.
+    \item Determine os \textbf{limites de Tukey}:
+    \[
+        L_{\inf} = Q_1 - 1{,}5 \times \text{IIQ}
+        \qquad
+        L_{\sup} = Q_3 + 1{,}5 \times \text{IIQ}
+    \]
+    \item Existe algum \textit{outlier} nos dados? Identifique-o.
+    \item Esboce o boxplot correspondente, indicando os cinco números de Tukey.
+\end{enumerate}
+
+\begin{resposta}
+\vspace{7cm}
+\end{resposta}
+
+% ----------------------------------------------------------
+\subsection*{Questão 5}
+
+O boxplot abaixo representa a distribuição das notas de duas turmas de cálculo:
+
+\begin{center}
+\begin{tikzpicture}
+% Turma A
+\draw[thick] (1,1) rectangle (3,2);          % caixa Q1-Q3
+\draw[thick] (2,1) -- (2,2);                 % mediana
+\draw[thick] (0.2,1.5) -- (1,1.5);          % bigode inf
+\draw[thick] (3,1.5) -- (4.2,1.5);          % bigode sup
+\draw[thick] (0.2,1.3) -- (0.2,1.7);        % extremo inf
+\draw[thick] (4.2,1.3) -- (4.2,1.7);        % extremo sup
+\node[left] at (0,1.5) {\textbf{A}};
+% Anotações Turma A
+\node[below] at (0.2,1) {\small 38};
+\node[below] at (1,1)   {\small 55};
+\node[below] at (2,1)   {\small 65};
+\node[below] at (3,1)   {\small 78};
+\node[below] at (4.2,1) {\small 95};
+
+% Turma B
+\draw[thick] (1.5,3) rectangle (3.5,4);
+\draw[thick] (2.8,3) -- (2.8,4);
+\draw[thick] (0.8,3.5) -- (1.5,3.5);
+\draw[thick] (3.5,3.5) -- (4.8,3.5);
+\draw[thick] (0.8,3.3) -- (0.8,3.7);
+\draw[thick] (4.8,3.3) -- (4.8,3.7);
+\node[left] at (0,3.5) {\textbf{B}};
+% Anotações Turma B
+\node[above] at (0.8,4) {\small 42};
+\node[above] at (1.5,4) {\small 60};
+\node[above] at (2.8,4) {\small 72};
+\node[above] at (3.5,4) {\small 85};
+\node[above] at (4.8,4) {\small 98};
+
+% Eixo
+\draw[->] (0,0.5) -- (5.5,0.5) node[right] {Nota};
+\foreach \x/\v in {0.2/38, 1/55, 2/65, 3/78, 4.2/95, 1.5/60, 2.8/72, 3.5/85, 4.8/98, 0.8/42}
+    \draw (\x, 0.55) -- (\x, 0.45);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calcule o IIQ de cada turma.
+    \item Qual turma tem maior variabilidade? Como o boxplot evidencia isso?
+    \item Em qual turma a distribuição é mais assimétrica? Para qual lado?
+    \item Um aluno tirou 50 na Turma A. Ele é um \textit{outlier}?
+\end{enumerate}
+
+\begin{resposta}
+\vspace{5cm}
+\end{resposta}
+
+% ----------------------------------------------------------
+\subsection*{Questão 6}
+
+Pesquisadores mediram a temperatura corporal ($^\circ$C) de 12 pacientes:
+
+\begin{center}
+36{,}1\quad 36{,}8\quad 37{,}2\quad 38{,}5\quad 36{,}4\quad 37{,}0\quad
+36{,}9\quad 37{,}5\quad 36{,}6\quad 38{,}1\quad 36{,}7\quad 39{,}4
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calcule $Q_1$, $Q_2$ e $Q_3$.
+    \item Calcule o IIQ e os limites de Tukey.
+    \item Há \textit{outliers}? Se sim, o que eles podem indicar clinicamente?
+    \item Construa o boxplot à mão (esboço).
+\end{enumerate}
+
+\begin{resposta}
+\vspace{6cm}
+\end{resposta}
+
+\newpage
+% ==========================================================
+\section*{Parte III — Introdução aos Modelos de Probabilidade}
+% ==========================================================
+
+\textit{Nas questões a seguir, identifique o modelo adequado, justifique e calcule a probabilidade pedida.}
+
+\bigskip
+
+% ----------------------------------------------------------
+\subsection*{Questão 7 — Distribuição Uniforme Discreta}
+
+Uma roleta justa possui os números de 1 a 10. Calcule a probabilidade de:
+
+\begin{enumerate}[label=(\alph*)]
+    \item Sair o número 7.
+    \item Sair um número par.
+    \item Sair um número maior que 6.
+    \item Sair um número múltiplo de 3.
+\end{enumerate}
+
+\begin{resposta}
+\vspace{3.5cm}
+\end{resposta}
+
+% ----------------------------------------------------------
+\subsection*{Questão 8 — Distribuição de Bernoulli}
+
+Um estudante chuta aleatoriamente uma questão de múltipla escolha com 4 alternativas (apenas uma correta).
+
+\begin{enumerate}[label=(\alph*)]
+    \item Qual é a probabilidade de acertar? E de errar?
+    \item Modele esta situação como uma variável aleatória de Bernoulli. Quais são $p$ e $q$?
+    \item Calcule $E[X]$ e $\text{Var}(X)$.
+\end{enumerate}
+
+\begin{resposta}
+\vspace{3.5cm}
+\end{resposta}
+
+% ----------------------------------------------------------
+\subsection*{Questão 9 — Distribuição Binomial}
+
+Sabe-se que 30\% dos clientes de uma loja compram mais de R\$200 em uma visita. Em um grupo de 8 clientes selecionados aleatoriamente:
+
+\begin{enumerate}[label=(\alph*)]
+    \item Identifique $n$ e $p$ do modelo binomial.
+    \item Qual a probabilidade de exatamente 3 clientes comprarem mais de R\$200?
+    \[
+        P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}
+    \]
+    \item Qual a probabilidade de \textbf{no máximo} 2 clientes comprarem mais de R\$200?
+    \item Calcule $E[X]$ e $\text{Var}(X)$.
+\end{enumerate}
+
+\begin{resposta}
+\vspace{5cm}
+\end{resposta}
+
+% ----------------------------------------------------------
+\subsection*{Questão 10 — Distribuição de Poisson}
+
+Em uma central de atendimento, chegam em média 4 chamadas por minuto.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Qual é o parâmetro $\lambda$ do modelo de Poisson?
+    \item Calcule a probabilidade de chegarem exatamente 2 chamadas em um minuto:
+    \[
+        P(X = k) = \frac{e^{-\lambda}\,\lambda^k}{k!}
+    \]
+    \item Calcule a probabilidade de chegarem 0 chamadas em um minuto.
+    \item Calcule a probabilidade de chegarem \textbf{mais de 2} chamadas em um minuto.
+\end{enumerate}
+
+\begin{resposta}
+\vspace{5cm}
+\end{resposta}
+
+% ----------------------------------------------------------
+\subsection*{Questão 11 — Distribuição Normal (introdução)}
+
+A altura de adultos em uma cidade segue uma distribuição normal com média $\mu = 170$ cm e desvio padrão $\sigma = 8$ cm.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Escreva a notação formal: $X \sim \mathcal{N}(\mu, \sigma^2)$.
+    \item Calcule o valor padronizado ($z$-score) de uma pessoa com 186 cm:
+    \[
+        z = \frac{x - \mu}{\sigma}
+    \]
+    \item Usando a tabela $Z$, estime a probabilidade de uma pessoa ter altura inferior a 186 cm.
+    \item A \textbf{Regra Empírica} diz que aproximadamente 68\%, 95\% e 99,7\% dos dados ficam dentro de 1, 2 e 3 desvios padrões da média, respectivamente. Que intervalo de alturas cobre 95\% da população?
+\end{enumerate}
+
+\begin{resposta}
+\vspace{5cm}
+\end{resposta}
+
+% ----------------------------------------------------------
+\subsection*{Questão 12 — Escolha do Modelo (desafio)}
+
+Para cada situação abaixo, identifique o modelo de probabilidade mais adequado e justifique:
+
+\begin{enumerate}[label=(\alph*)]
+    \item Número de defeitos encontrados em um rolo de tecido de 10 metros, sabendo que ocorre em média 1 defeito a cada 5 metros.
+    \item Resultado do lançamento de um dado honesto de 6 faces.
+    \item Número de aprovações em uma turma de 30 alunos, sabendo que a taxa de aprovação histórica é de 70\%.
+    \item Peso de pacotes de café embalados em uma fábrica, com processo controlado e estável.
+    \item Se uma cirurgia tem 90\% de chance de sucesso, qual a probabilidade de sucesso em uma única cirurgia?
+\end{enumerate}
+
+\begin{resposta}
+\vspace{5cm}
+\end{resposta}
+
+\end{document}
